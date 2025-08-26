@@ -1,17 +1,11 @@
 const myLibrary = [
   {
     title: "JavaScript: The Good Parts",
+    id: 1243414,
     pages: 176,
     author: "Douglas Crockford",
     description: "An in-depth look at the best features of JavaScript.",
     state: "available",
-  },
-  {
-    title: "Eloquent JavaScript",
-    pages: 472,
-    author: "Marijn Haverbeke",
-    description: "A modern introduction to programming.",
-    state: "checked out"
   },
 ]
 
@@ -62,3 +56,25 @@ function createBookCard(bookInfo){
 
   return bookCard
 }
+
+(function dialogHandler(){
+  const newBookButton = document.querySelector("#new-book") 
+  const formDialog = document.querySelector("#new-book-form")
+  const confirmBookDataButton = document.querySelector("#enter-book-data")
+
+  newBookButton.addEventListener("click", openDataDialog)
+  confirmBookDataButton.addEventListener("click", closeDataDialog)
+
+  function openDataDialog(){
+    formDialog.showModal()
+  }
+
+  function closeDataDialog(event){
+    event.preventDefault()
+    formDialog.close()
+  }
+
+})()
+
+
+

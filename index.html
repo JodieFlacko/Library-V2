@@ -10,7 +10,28 @@
 <body>
   <h1>My Library</h1>
       <div class="library-container">
-
+        <dialog id="new-book-form">
+          <form action="">
+            <label for="title">Title
+              <input type="text" id="title" placeholder="Title">
+            </label>
+            <label for="author">Author
+              <input type="text" id="author" placeholder="Author">
+            </label>
+            <label for="pages">Pages
+              <input type="text" id="pages" placeholder="Pages">
+            </label>
+            <label for="state">State
+              <input type="radio" class="state" placeholder="State" value="read" name="state">
+              <input type="radio" class="state" placeholder="State" value="not-read" name="state">
+            </label>
+            <label for="description">Description
+              <textarea name="description" id="description" placeholder="Description"></textarea>           
+            </label>
+            <button type="button" id="enter-book-data">Confirm</button>
+          </form>
+        </dialog>
       </div>
+      <button type="button" id="new-book">New Book</button>
 </body>
 </html>
