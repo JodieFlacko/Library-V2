@@ -39,6 +39,9 @@ function createBookCard(bookInfo){
   const bookAuthor = document.createElement("div")
   const bookDescription = document.createElement("div")
   const bookState = document.createElement("div")
+  // button to remove the book
+  const removeBookButton = createRemoveButton()
+  removeBookButton.setAttribute("data-id", bookInfo.id)
 
   bookTitle.textContent = bookInfo.title
   bookId.textContent = bookInfo.id
@@ -53,6 +56,7 @@ function createBookCard(bookInfo){
   bookCard.appendChild(bookAuthor)
   bookCard.appendChild(bookDescription)
   bookCard.appendChild(bookState)
+  bookCard.appendChild(removeBookButton)
 
   return bookCard
 }
@@ -85,4 +89,17 @@ function createBookCard(bookInfo){
   }
 
 })()
-  
+
+function createRemoveButton(){
+  const button = document.createElement("button")
+  button.addEventListener("click", removeBookFromLibrary)
+  button.textContent = "Remove Book"
+
+  return button
+}
+
+
+function removeBookFromLibrary(event){
+  const index = myLibrary.findIndex(book => book.id == event.target.dataset.id)
+  myLibrary.splice(index, 1)
+}
