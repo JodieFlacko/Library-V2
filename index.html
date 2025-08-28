@@ -10,23 +10,23 @@
 <body>
   <h1>My Library</h1>
       <div class="library-container">
-        <dialog id="new-book-form">
-          <form action="">
+        <dialog id="new-book-dialog">
+          <form action="" id="new-book-form">
             <label for="title">Title
-              <input type="text" id="title" placeholder="Title">
+              <input type="text" id="title" placeholder="Title" value="Title" name="title">
             </label>
             <label for="author">Author
-              <input type="text" id="author" placeholder="Author">
+              <input type="text" id="author" placeholder="Author" value="Author" name="author">
             </label>
             <label for="pages">Pages
-              <input type="text" id="pages" placeholder="Pages">
+              <input type="text" id="pages" placeholder="Pages" value="Pages" name="pages">
             </label>
             <label for="state">State
-              <input type="radio" class="state" placeholder="State" value="read" name="state">
-              <input type="radio" class="state" placeholder="State" value="not-read" name="state">
+              <input type="radio" class="state" value="read" name="state" checked>
+              <input type="radio" class="state" value="not-read" name="state">
             </label>
             <label for="description">Description
-              <textarea name="description" id="description" placeholder="Description"></textarea>           
+              <textarea name="description" id="description" placeholder="Description">Description</textarea>           
             </label>
             <button type="button" id="enter-book-data">Confirm</button>
           </form>

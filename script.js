@@ -59,22 +59,30 @@ function createBookCard(bookInfo){
 
 (function dialogHandler(){
   const newBookButton = document.querySelector("#new-book") 
-  const formDialog = document.querySelector("#new-book-form")
+  const formDialog = document.querySelector("#new-book-dialog")
   const confirmBookDataButton = document.querySelector("#enter-book-data")
-
+1
   newBookButton.addEventListener("click", openDataDialog)
-  confirmBookDataButton.addEventListener("click", closeDataDialog)
+  confirmBookDataButton.addEventListener("click", submitFormData)
 
   function openDataDialog(){
     formDialog.showModal()
   }
 
-  function closeDataDialog(event){
+  function submitFormData(event){
     event.preventDefault()
+    const bookData = getFormData()
+    addBookToLibrary(bookData)
     formDialog.close()
   }
 
+  function getFormData(){
+    const form = document.querySelector("#new-book-form")
+    const formData = new FormData(form);
+
+    const data = Object.fromEntries(formData.entries());
+    return data
+  }
+
 })()
-
-
-
+  
