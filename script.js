@@ -23,8 +23,18 @@ function addBookToLibrary(bookInfo){
   myLibrary.push(book);
 }
 
+function removeBookFromLibrary(event){
+  const index = myLibrary.findIndex(book => book.id == event.target.dataset.id)
+  myLibrary.splice(index, 1)
+  displayLibrary()
+}
+
 function displayLibrary(){
   const libraryContainer = document.querySelector(".library-container")
+
+  //clear library container
+  libraryContainer.textContent = ''
+
   for (const book of myLibrary){
     bookCard = createBookCard(book)
     libraryContainer.appendChild(bookCard)
@@ -58,6 +68,14 @@ function createBookCard(bookInfo){
   bookCard.appendChild(bookState)
   bookCard.appendChild(removeBookButton)
 
+  function createRemoveButton(){
+  const button = document.createElement("button")
+  button.addEventListener("click", removeBookFromLibrary)
+  button.textContent = "Remove Book"
+
+  return button
+}
+
   return bookCard
 }
 
@@ -77,6 +95,7 @@ function createBookCard(bookInfo){
     event.preventDefault()
     const bookData = getFormData()
     addBookToLibrary(bookData)
+    displayLibrary()
     formDialog.close()
   }
 
@@ -90,16 +109,4 @@ function createBookCard(bookInfo){
 
 })()
 
-function createRemoveButton(){
-  const button = document.createElement("button")
-  button.addEventListener("click", removeBookFromLibrary)
-  button.textContent = "Remove Book"
-
-  return button
-}
-
-
-function removeBookFromLibrary(event){
-  const index = myLibrary.findIndex(book => book.id == event.target.dataset.id)
-  myLibrary.splice(index, 1)
-}
+displayLibrary()
